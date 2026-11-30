@@ -1,0 +1,252 @@
+{
+ "blocks": [
+  {
+   "game": 500,
+   "epsilon": 0.292203125,
+   "train_win_rate": 0.568
+  },
+  {
+   "game": 1000,
+   "epsilon": 0.284390625,
+   "train_win_rate": 0.644
+  },
+  {
+   "game": 1500,
+   "epsilon": 0.276578125,
+   "train_win_rate": 0.674
+  },
+  {
+   "game": 2000,
+   "epsilon": 0.268765625,
+   "train_win_rate": 0.67
+  },
+  {
+   "game": 2500,
+   "epsilon": 0.260953125,
+   "train_win_rate": 0.718
+  },
+  {
+   "game": 3000,
+   "epsilon": 0.253140625,
+   "train_win_rate": 0.654
+  },
+  {
+   "game": 3500,
+   "epsilon": 0.24532812499999998,
+   "train_win_rate": 0.686
+  },
+  {
+   "game": 4000,
+   "epsilon": 0.23751562499999998,
+   "train_win_rate": 0.7
+  },
+  {
+   "game": 4500,
+   "epsilon": 0.229703125,
+   "train_win_rate": 0.708
+  },
+  {
+   "game": 5000,
+   "epsilon": 0.221890625,
+   "train_win_rate": 0.702
+  },
+  {
+   "game": 5500,
+   "epsilon": 0.214078125,
+   "train_win_rate": 0.704
+  },
+  {
+   "game": 6000,
+   "epsilon": 0.206265625,
+   "train_win_rate": 0.73
+  },
+  {
+   "game": 6500,
+   "epsilon": 0.198453125,
+   "train_win_rate": 0.692
+  },
+  {
+   "game": 7000,
+   "epsilon": 0.190640625,
+   "train_win_rate": 0.69
+  },
+  {
+   "game": 7500,
+   "epsilon": 0.182828125,
+   "train_win_rate": 0.71
+  },
+  {
+   "game": 8000,
+   "epsilon": 0.175015625,
+   "train_win_rate": 0.756
+  },
+  {
+   "game": 8500,
+   "epsilon": 0.16720312499999998,
+   "train_win_rate": 0.786
+  },
+  {
+   "game": 9000,
+   "epsilon": 0.15939062499999998,
+   "train_win_rate": 0.708
+  },
+  {
+   "game": 9500,
+   "epsilon": 0.15157812499999998,
+   "train_win_rate": 0.788
+  },
+  {
+   "game": 10000,
+   "epsilon": 0.14376562499999998,
+   "train_win_rate": 0.766
+  },
+  {
+   "game": 10500,
+   "epsilon": 0.13595312499999998,
+   "train_win_rate": 0.736
+  },
+  {
+   "game": 11000,
+   "epsilon": 0.12814062499999998,
+   "train_win_rate": 0.764
+  },
+  {
+   "game": 11500,
+   "epsilon": 0.12032812499999998,
+   "train_win_rate": 0.77
+  },
+  {
+   "game": 12000,
+   "epsilon": 0.11251562499999998,
+   "train_win_rate": 0.744
+  },
+  {
+   "game": 12500,
+   "epsilon": 0.10470312499999998,
+   "train_win_rate": 0.772
+  },
+  {
+   "game": 13000,
+   "epsilon": 0.09689062499999998,
+   "train_win_rate": 0.736
+  },
+  {
+   "game": 13500,
+   "epsilon": 0.08907812499999998,
+   "train_win_rate": 0.756
+  },
+  {
+   "game": 14000,
+   "epsilon": 0.08126562499999998,
+   "train_win_rate": 0.76
+  },
+  {
+   "game": 14500,
+   "epsilon": 0.07345312499999998,
+   "train_win_rate": 0.8
+  },
+  {
+   "game": 15000,
+   "epsilon": 0.06564062499999998,
+   "train_win_rate": 0.782
+  },
+  {
+   "game": 15500,
+   "epsilon": 0.05782812499999998,
+   "train_win_rate": 0.82
+  },
+  {
+   "game": 16000,
+   "epsilon": 0.05001562499999998,
+   "train_win_rate": 0.824
+  },
+  {
+   "game": 16500,
+   "epsilon": 0.05,
+   "train_win_rate": 0.818
+  },
+  {
+   "game": 17000,
+   "epsilon": 0.05,
+   "train_win_rate": 0.83
+  },
+  {
+   "game": 17500,
+   "epsilon": 0.05,
+   "train_win_rate": 0.782
+  },
+  {
+   "game": 18000,
+   "epsilon": 0.05,
+   "train_win_rate": 0.802
+  },
+  {
+   "game": 18500,
+   "epsilon": 0.05,
+   "train_win_rate": 0.79
+  },
+  {
+   "game": 19000,
+   "epsilon": 0.05,
+   "train_win_rate": 0.834
+  },
+  {
+   "game": 19500,
+   "epsilon": 0.05,
+   "train_win_rate": 0.806
+  },
+  {
+   "game": 20000,
+   "epsilon": 0.05,
+   "train_win_rate": 0.812
+  }
+ ],
+ "checkpoints": [
+  {
+   "game": 0,
+   "greedy_win_rate": 0.705
+  },
+  {
+   "game": 2000,
+   "greedy_win_rate": 0.845
+  },
+  {
+   "game": 4000,
+   "greedy_win_rate": 0.81
+  },
+  {
+   "game": 6000,
+   "greedy_win_rate": 0.795
+  },
+  {
+   "game": 8000,
+   "greedy_win_rate": 0.825
+  },
+  {
+   "game": 10000,
+   "greedy_win_rate": 0.855
+  },
+  {
+   "game": 12000,
+   "greedy_win_rate": 0.81
+  },
+  {
+   "game": 14000,
+   "greedy_win_rate": 0.845
+  },
+  {
+   "game": 16000,
+   "greedy_win_rate": 0.9
+  },
+  {
+   "game": 18000,
+   "greedy_win_rate": 0.875
+  },
+  {
+   "game": 20000,
+   "greedy_win_rate": 0.86
+  }
+ ],
+ "games": 20000,
+ "states_visited": 161
+}

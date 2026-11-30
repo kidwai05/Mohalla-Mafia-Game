@@ -1,0 +1,69 @@
+/* Layout concept: a round table at the left, the town's conversation scrolling at the right.
+   Night is deep indigo with lamp-amber; day is washed slate. The game commits to its own look
+   and changes it with the phase, so every colour is an explicit token on :root. */
+:root {
+  --bg: #0e1220;
+  --surface: #161b2d;
+  --surface-2: #1d2339;
+  --line: #2b3354;
+  --fg: #ece9e1;
+  --fg-2: #a7adc2;
+  --fg-3: #8089a3;
+  --accent: #f0b24a;
+  --accent-ink: #1b1305;
+  --mafia: #ec6a58;
+  --town: #5ec4b2;
+  --ink: #14182a;
+  --av0: hsl(32 72% 66%);
+  --av1: hsl(168 44% 58%);
+  --av2: hsl(210 58% 70%);
+  --av3: hsl(340 54% 72%);
+  --av4: hsl(95 40% 60%);
+  --av5: hsl(265 48% 74%);
+  --av6: hsl(12 64% 68%);
+  --av7: hsl(188 52% 62%);
+  --av8: hsl(50 62% 64%);
+  --display: "Big Shoulders Display", "Arial Narrow", Impact, sans-serif;
+  --body: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  color-scheme: dark;
+}
+:root[data-phase="day"] {
+  --bg: #dde2ec;
+  --surface: #f1f3f8;
+  --surface-2: #e5e9f1;
+  --line: #b9c2d5;
+  --fg: #161a29;
+  --fg-2: #444c63;
+  --fg-3: #5f6882;
+  --accent: #9a5504;
+  --accent-ink: #fff6e6;
+  --mafia: #b3321f;
+  --town: #14705f;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { background: var(--bg); }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 400 15px/1.5 var(--body);
+  transition: background-color .9s ease, color .9s ease;
+}
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.app {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding-block: 16px 36px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+

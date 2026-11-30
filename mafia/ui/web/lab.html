@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Lab · Mohalla Mafia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/topbar.css">
+<link rel="stylesheet" href="css/lab.css">
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand"><b>Mohalla Mafia</b><span class="phase-chip">The Lab</span></div>
+    <div class="controls"><a class="ghost" href="/">&lsaquo; Back to the game</a></div>
+  </header>
+
+  <section class="panel hero">
+    <h1>How the minds behind the table work</h1>
+    <p>Nine characters, nine ways of thinking, one game. Everything below comes from the project's own runs: 150 seeded games per brain against a fixed Bayesian Mafia (seeds 0&ndash;149).</p>
+    <nav class="jump"><a href="#explore">Explore the brains</a><a href="#charts">Charts</a><a href="#diagrams">Diagrams</a></nav>
+  </section>
+
+  <section class="panel" id="explore">
+    <h2>Explore the brain</h2>
+    <p class="sub">Click a character to open their head.</p>
+    <div class="brains" id="brains" role="tablist" aria-label="Brains"></div>
+    <div class="detail" id="detail" aria-live="polite"></div>
+  </section>
+
+  <section class="panel" id="charts">
+    <h2>Charts, and why you can trust them</h2>
+    <div class="charts" id="chartlist"></div>
+  </section>
+
+  <section class="panel" id="diagrams">
+    <h2>Diagrams</h2>
+    <h3>One game</h3><div class="flow" id="d-game"></div>
+    <h3>From data to smarter brains</h3><div class="flow" id="d-learn"></div>
+    <h3>What an agent is allowed to see</h3><div class="flow" id="d-fire"></div>
+  </section>
+</div>
+<script src="js/lab.js"></script>
+</body>
+</html>

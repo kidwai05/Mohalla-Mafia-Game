@@ -1,0 +1,38 @@
+{
+ "params": {
+  "acc_maf_maf": 0.02677168659224948,
+  "acc_maf_town": 0.30279312083675214,
+  "acc_town_maf": 0.10506678230367372,
+  "acc_town_town": 0.2098138982666757,
+  "vote_maf_maf": 0.06630290865426414,
+  "vote_maf_town": 0.40362411979765056,
+  "vote_town_maf": 0.14014038085511862,
+  "vote_town_town": 0.1213093693577401,
+  "def_maf_maf": 0.29813145236273214,
+  "def_maf_town": 0.005076409452925046,
+  "def_town_maf": 0.14432876912744314,
+  "def_town_town": 0.18172013619433583,
+  "claim_det": 0.6102049698791014,
+  "claim_maf": 0.09370111811291293,
+  "claim_other": 0.029193671261659504,
+  "det_right": 0.9858917138538068,
+  "det_wrong": 0.014216330455089755,
+  "maf_mafia_on_mafia": 0.16970521580454054,
+  "maf_mafia_on_town": 0.6693584699424898,
+  "maf_innocent_on_mafia": 0.4002847612401706,
+  "maf_innocent_on_town": 0.005,
+  "other_verdict": 0.04020108923880173,
+  "night_accuser_boost": 2.4050026389880927,
+  "gut_bias": 0.14377931877870073,
+  "noise": 0.0,
+  "fake_claim": 0.18065017472317169
+ },
+ "validation_win_rate": 0.976,
+ "handset_validation_win_rate": 0.7,
+ "settings": {
+  "generations": 30,
+  "pop": 20,
+  "games": 100,
+  "seed": 0
+ }
+}
