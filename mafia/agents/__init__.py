@@ -8,6 +8,7 @@ from .qlearning import QLearningAgent
 from .monte_carlo import MonteCarloAgent
 from .params import AgentParams
 from .supervised import SupervisedAgent
+from .supervised_human import SupervisedHumanAgent
 
 AGENTS = {
     "random": RandomAgent,
@@ -19,8 +20,9 @@ AGENTS = {
     "evolved": EvolvedAgent,
     "qlearning": QLearningAgent,
     "supervised": SupervisedAgent,
+    "supervised_human": SupervisedHumanAgent,
 }
 
 __all__ = ["AGENTS", "AgentParams", "RandomAgent", "HeuristicAgent",
-           "BayesianAgent", "MonteCarloAgent", "CSPAgent", "HMMAgent", "SupervisedAgent",
+           "BayesianAgent", "MonteCarloAgent", "CSPAgent", "HMMAgent", "SupervisedAgent", "SupervisedHumanAgent",
            "EvolvedAgent", "QLearningAgent"]

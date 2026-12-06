@@ -4,7 +4,7 @@ A hidden-role game played by competing AI minds. AL-2002 AI Lab, Fall 2026.
 
 ## Run
 
-    pip install -r requirements.txt
+    pip install -r requirements-dev.txt          # (requirements.txt = runtime only, what Vercel installs)
     python main.py serve                         # play in the browser: http://127.0.0.1:5000
     python main.py cli --role detective          # or play in the terminal
     python main.py tournament --games 400 --full # seeded batch, win rates + 95% CIs
@@ -60,3 +60,38 @@ can show what it believes.
 * **Roles hidden on death** is the default (`GameConfig.reveal_roles=False`), matching the
   prototype's "Roles stay secret" mode and the proposal's numbers.
 * **Dataset hook:** `Director(day_hook=fn)` calls `fn(game, agents)` at the end of each day.
+
+## Human-played games: deploy, collect, train (the "Apprentice" brain)
+
+Why replay: on Vercel two requests of one game can hit two different processes, so a game
+cannot live in a dict. The server stores only `seed + config + the human's actions`
+(`mafia/ui/store.py`) and rebuilds the game from them on every request. Agents are seeded
+from the game seed, so the rebuilt game is identical (a replay takes ~0.03 s).
+
+**Run locally with a database** (play, and collect games on your own machine):
+
+    python main.py serve --db sqlite:///data/games.sqlite
+
+**Deploy** (Vercel + Neon Postgres):
+
+1. Push the repo; import it in Vercel. Add a Neon Postgres database in the dashboard
+   (Storage / Marketplace); it sets `DATABASE_URL` (or `POSTGRES_URL`). Tables are created on first use
+   (`db/schema.sql` shows them).
+2. `api/index.py` is the entry point, `vercel.json` routes everything to it, `.vercelignore`
+   keeps `data/`, `charts/`, `tests/` out of the function. Without a database the function refuses to start.
+
+**Collect and train:**
+
+    python -m mafia.learning.collect --db $DATABASE_URL --out data/human_all.npz --seats all
+    python -m mafia.learning.collect --db $DATABASE_URL --out data/human.npz --seats human
+    python -m mafia.learning.train_human --data data/human_all.npz           # 5-fold CV by game, comparison table
+    python -m mafia.learning.train_human --data data/human_all.npz --save    # -> models/classifier_human.pkl
+
+`--seats human` is only the human's own rows (~2-4 per game, genuinely human behaviour);
+`--seats all` is every seat of the human-played games (~9x the rows, but 8 of 9 seats are AIs).
+Report both. Commit `models/classifier_human.pkl` and redeploy: until the file exists the
+brain `supervised_human` is registered but is not dealt into games (`roster.available()`).
+
+Only games whose player ticked **Share my game** are kept after they end. Others are stored
+while being played (replay needs them) and can be deleted with `SqlStore().purge_unconsented()`.
+Games and results never leave the database over HTTP; `collect` reads it directly.

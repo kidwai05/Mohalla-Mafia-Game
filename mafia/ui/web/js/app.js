@@ -14,6 +14,14 @@
   var NS = 'http://www.w3.org/2000/svg';
   var RAD = 34;
   var S = { run: 0, speedF: 1, paused: false, skipUntil: 0, human: true, reveal: false, name: 'Ali', g: null, pg: null, preview: true, adv: false, speaker: null, target: null, marks: {}, pending: null, vp: null, phase: 'pre', gid: null, mode: 'mixed', minds: {}, settled: false, worlds: 1512, reveal_list: null, lastKill: null, myProtect: null, cast: null, pickStep: 'cast', brains: null, mindOpen: false, mindStamp: '', bubbleFor: null, unread: 0, logOpen: false, pickSet: null, pickCb: null, picked: null, typeT: 0, annT: 0, opener: null };
+  /* random anonymous id kept in this browser; only sent when the player ticks "Share my game" */
+  function playerId() {
+    try {
+      var k = 'mm_player', v = localStorage.getItem(k);
+      if (!v) { v = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : String(Math.random()).slice(2) + Date.now(); localStorage.setItem(k, v); }
+      return v;
+    } catch (e) { return null; }
+  }
   window.__mafia = S;
   function Cancel() { this.cancel = true; }
   var $ = function (s) { return document.querySelector(s); };
@@ -866,7 +874,8 @@
     setHub('Dealing', 'Shuffling the street', 'One moment.');
     var resp;
     /* the player chooses only the characters (and which one they are); the server deals every brain and role at random */
-    try { resp = await API.newGame({ chars: castKeys(), me: withHuman ? meKey : undefined, human: withHuman, reveal: S.reveal, mode: S.mode }); }
+    try { var share = withHuman && !!$('#consent') && $('#consent').checked;
+    resp = await API.newGame({ chars: castKeys(), me: withHuman ? meKey : undefined, human: withHuman, reveal: S.reveal, mode: S.mode, consent: share, player: share ? playerId() : undefined }); }
     catch (e) { if (run === S.run) { eventCard('Could not start the game', e.message, 'death', { sticky: true }); if (S.cast) { toMenu(); } } return; }
     if (run !== S.run) return;
     S.gid = resp.setup.game_id; S.worlds = resp.setup.worlds; S.brains = resp.setup.brains || null;

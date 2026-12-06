@@ -1,5 +1,5 @@
-numpy
-scikit-learn
-matplotlib
+# runtime (this is what Vercel installs: keep it small, the function limit is ~250 MB unzipped)
 flask
-pytest
+numpy
+scikit-learn==1.9.1     # models/*.pkl were trained with this exact version; retrain if you change it
+psycopg[binary]>=3.2    # Postgres driver (only used when DATABASE_URL is set)

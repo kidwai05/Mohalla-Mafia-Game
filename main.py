@@ -3,7 +3,7 @@
     python main.py cli [--seed N] [--role villager|mafia|doctor|detective] [--name NAME]
     python main.py tournament [--games 400] [--full] [--brains random,bayesian,csp]
     python main.py solvers [--positions 100] [--scaling] [--max-n 13] [--csv FILE]
-    python main.py serve [--port 5000]     web UI at http://127.0.0.1:5000
+    python main.py serve [--port 5000] [--db URL]   web UI at http://127.0.0.1:5000
     python main.py evolve [--generations 30] [--pop 20] [--games 100]
     python main.py cluster [--k 3]
     python main.py qtrain [--games 20000]
@@ -37,6 +37,8 @@ def main() -> None:
     w.add_argument("--host", default="127.0.0.1")
     w.add_argument("--port", type=int, default=5000)
     w.add_argument("--debug", action="store_true")
+    w.add_argument("--db", help="keep games in a database (sqlite:///data/games.sqlite or a "
+                                "postgres:// URL; default: DATABASE_URL, else memory)")
     e = sub.add_parser("evolve", help="genetic algorithm: tune AgentParams")
     e.add_argument("--generations", type=int, default=30)
     e.add_argument("--pop", type=int, default=20)
@@ -66,7 +68,7 @@ def main() -> None:
         run(a.games, a.full, [b.strip() for b in a.brains.split(",")])
     elif a.cmd == "serve":
         from mafia.ui.server import serve
-        serve(a.host, a.port, a.debug)
+        serve(a.host, a.port, a.debug, a.db)
     elif a.cmd == "solvers":
         from mafia.solvers.benchmark import (WorldProblem, collect_positions,
                                              compare_solvers, format_rows,

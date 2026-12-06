@@ -13,6 +13,7 @@ from __future__ import annotations
 import threading
 import time
 import uuid
+from dataclasses import asdict
 from collections import OrderedDict
 from typing import Any, Optional
 
@@ -40,15 +41,32 @@ def _int(v, what: str) -> int:
     return v
 
 
+# the only client fields that can change the game; recorded so a game can be replayed
+_ACTION_KEYS = ("kind", "target", "verdict", "text", "why", "counter")
+
+
 class GameSession:
     def __init__(self, name: str = "Ali", human: bool = True,
                  reveal: bool = False, mode: str = "mixed",
                  seed: Optional[int] = None, role: Optional[str] = None,
-                 chars: Optional[list] = None, me: Optional[str] = None) -> None:
+                 chars: Optional[list] = None, me: Optional[str] = None,
+                 game_id: Optional[str] = None, consent: bool = False,
+                 player: Optional[str] = None) -> None:
         if role is not None and role not in ROLE_BY_NAME:
             raise ValueError(f"role must be one of {sorted(ROLE_BY_NAME)}")
-        self.id = uuid.uuid4().hex[:16]
+        self.id = game_id or uuid.uuid4().hex[:16]
         self.seed = int(seed) if seed is not None else uuid.uuid4().int % (1 << 30)
+        # Everything needed to rebuild this exact game: the config below plus the ordered
+        # list of human actions. Agents are seeded from the game seed, so the same inputs
+        # always give the same game (this is what lets the server be stateless).
+        self.cfg = {"name": name, "human": bool(human), "reveal": bool(reveal),
+                    "mode": mode, "seed": self.seed, "role": role,
+                    "chars": None if chars is None else [str(c) for c in chars],
+                    "me": me}
+        self.actions: list[dict] = []        # human actions accepted so far, in order
+        self.marks: list[dict] = []          # end-of-day snapshots (for the dataset)
+        self.consent = bool(consent)
+        self.player = player
         self.name = (name or "Ali").strip()[:9] or "Ali"
         self.reveal = bool(reveal)
         self.mode = mode
@@ -79,11 +97,40 @@ class GameSession:
         self.d = Director.create(
             self.seed, human=human, human_role=ROLE_BY_NAME.get(role),
             human_name=self.name, assign=assign, narrate=True,
-            pause_phases=not human, names=names,
+            pause_phases=not human, names=names, day_hook=self._snap,
             config=GameConfig(n=n, reveal_roles=self.reveal))
         self.human = self.d.human            # seat 0, or None when spectating
         self._god = self.human is None       # may the client see every secret?
         self._started = False
+
+    # --------------------------------------------------------- persistence
+    def _snap(self, game, agents) -> None:
+        """Director day_hook: remember how much of the log existed at the end of each
+        day and who was alive, exactly what the dataset logger needs."""
+        self.marks.append({"day": game.day, "log_len": len(game.log),
+                           "alive": [bool(a) for a in game.alive]})
+
+    @classmethod
+    def restore(cls, game_id: str, cfg: dict, actions: list,
+                consent: bool = False, player: Optional[str] = None) -> "GameSession":
+        """Rebuild a game from its seed/config and its recorded human actions."""
+        s = cls(**cfg, game_id=game_id, consent=consent, player=player)
+        s.start()
+        for a in actions:
+            s.act(a)
+        return s
+
+    def result_payload(self) -> dict:
+        """Everything a finished game contributes to the human dataset."""
+        g, r = self.game, self.d.result
+        brains = (["human"] if self.human is not None else []) + list(self.keys)
+        return {"roles": [int(x) for x in g.roles], "brains": brains,
+                "human_seat": self.human,
+                "event_log": [asdict(e) for e in g.log],
+                "day_marks": self.marks, "winner": r.winner, "days": int(r.days),
+                "timed_out": bool(r.timed_out),
+                "meta": {"n": g.n, "n_mafia": g.config.n_mafia,
+                         "reveal_roles": self.reveal, "mode": self.mode}}
 
     # ------------------------------------------------------------- queries
     @property
@@ -234,7 +281,9 @@ class GameSession:
             action = Vote(_int(data.get("target", -1), "target"), why)
         else:
             raise ValueError(f"unsupported request {p.kind}")
-        return self.step_json(self.d.submit(action))
+        out = self.step_json(self.d.submit(action))
+        self.actions.append({k: data[k] for k in _ACTION_KEYS if k in data})
+        return out
 
     # ---------------------------------------------------------------- minds
     def mind(self, viewer: int) -> dict:

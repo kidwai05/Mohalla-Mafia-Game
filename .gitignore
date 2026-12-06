@@ -3,3 +3,7 @@ __pycache__/
 .venv/
 .pytest_cache/
 .DS_Store
+data/games.sqlite
+data/human*.npz
+.env*
+.vercel/

@@ -9,6 +9,7 @@ below. Unknown keys still work; they just get a generic archetype name.
 """
 from __future__ import annotations
 
+import os
 import random
 from typing import Callable
 
@@ -22,6 +23,7 @@ ARCHETYPES = {
     "montecarlo": "The Gambler",
     "hmm": "The Watcher",
     "supervised": "The Statistician",
+    "supervised_human": "The Apprentice",
     "evolved": "The Veteran",
     "qlearning": "The Rookie",
     "heuristic": "The Gossip",
@@ -29,7 +31,7 @@ ARCHETYPES = {
 }
 BASELINES = ("heuristic", "random")
 # order in which brains are handed out
-PRIORITY = ("bayesian", "csp", "montecarlo", "hmm", "supervised", "evolved",
+PRIORITY = ("bayesian", "csp", "montecarlo", "hmm", "supervised", "supervised_human", "evolved",
             "qlearning", "heuristic", "random")
 MODES = ("mixed", "bayesian")
 
@@ -44,9 +46,21 @@ CHARACTER_NAMES = dict(CHARACTERS)
 MIN_PLAYERS, MAX_PLAYERS = 6, 9          # 2 Mafia + Doctor + Detective + at least 2 Villagers
 
 
-def available() -> list[str]:
+def _ready(key: str) -> bool:
+    """A brain that needs a trained model file is only dealt in once that file exists."""
+    f = getattr(AGENTS[key], "model_file", None)
+    return f is None or os.path.exists(f)
+
+
+def registered() -> list[str]:
+    """Every registered brain, in dealing order."""
     known = [k for k in PRIORITY if k in AGENTS]
     return known + [k for k in AGENTS if k not in known]
+
+
+def available() -> list[str]:
+    """Registered brains that can actually be dealt into a game right now."""
+    return [k for k in registered() if _ready(k)]
 
 
 def key_of(agent: Agent) -> str:

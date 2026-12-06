@@ -6,7 +6,7 @@
     var opt = { method: method };
     if (body) { opt.headers = { 'Content-Type': 'application/json' }; opt.body = JSON.stringify(body); }
     return fetch(url, opt).catch(function () {
-      throw new Error('Cannot reach the game server. Start it with:  python main.py serve');
+      throw new Error('Cannot reach the game server. Check your connection (running locally? start it with:  python main.py serve)');
     }).then(function (r) {
       return r.json().catch(function () { return {}; }).then(function (j) {
         if (!r.ok) throw new Error(j.error || ('Server error ' + r.status));
