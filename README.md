@@ -77,8 +77,10 @@ from the game seed, so the rebuilt game is identical (a replay takes ~0.03 s).
 1. Push the repo; import it in Vercel. Add a Neon Postgres database in the dashboard
    (Storage / Marketplace); it sets `DATABASE_URL` (or `POSTGRES_URL`). Tables are created on first use
    (`db/schema.sql` shows them).
-2. `api/index.py` is the entry point, `vercel.json` routes everything to it, `.vercelignore`
-   keeps `data/`, `charts/`, `tests/` out of the function. Without a database the function refuses to start.
+2. `app.py` (repo root) is the entry point Vercel's Flask support looks for; there is no
+   `vercel.json`. `.vercelignore` keeps `data/`, `charts/`, `tests/` out of the function.
+   Without a database the function refuses to start. If the repo has the project in a
+   sub-folder, set Vercel's Root Directory to that folder.
 
 **Collect and train:**
 
