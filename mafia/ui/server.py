@@ -57,6 +57,18 @@ def create_app(web_dir: str = WEB_DIR, max_sessions: int = 200, store=None) -> F
     def _bad(e):
         return err(str(e), 400)
 
+    @app.get("/api/health")
+    def _health():
+        """What this deployment can see (no secrets): used to debug a hosted deploy."""
+        here = os.path.dirname(os.path.dirname(WEB_DIR))
+        root = os.path.dirname(here)
+        return jsonify({
+            "store": type(store).__name__,
+            "web_index": os.path.exists(os.path.join(web_dir, "index.html")),
+            "models": sorted(os.listdir(os.path.join(root, "models")))
+                      if os.path.isdir(os.path.join(root, "models")) else None,
+        })
+
     @app.get("/")
     def index():
         return send_from_directory(web_dir, "index.html")

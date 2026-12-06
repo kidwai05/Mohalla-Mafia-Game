@@ -139,3 +139,8 @@ def test_postgres_store_round_trip():
     assert s.over
     with pytest.raises(Conflict):
         store.save(s, v - 1)
+
+
+def test_health_endpoint_reports_what_the_deployment_contains():
+    j = create_app(store=SqlStore(":memory:")).test_client().get("/api/health").get_json()
+    assert j["store"] == "SqlStore" and j["web_index"] is True and "classifier.pkl" in j["models"]

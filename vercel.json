@@ -1,0 +1,8 @@
+{
+  "functions": {
+    "app.py": {
+      "includeFiles": "{mafia,models}/**",
+      "excludeFiles": "**/__pycache__/**"
+    }
+  }
+}
